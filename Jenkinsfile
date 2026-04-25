@@ -1,9 +1,13 @@
 pipeline {
     agent any
+    environment {
+        VERSION = '1.0.0'
+    }
     stages {
         stage('Build') {
             steps {
                 echo 'Building..'
+                echo "Version: ${VERSION}"
             }
         }
         stage('Test') {
@@ -15,17 +19,6 @@ pipeline {
             steps {
                 echo 'Deploying....'
             }
-        }
-    }
-    post {
-        always {
-            echo 'This will always run'
-        }
-        success {
-            echo 'Build was successful!'
-        }
-        failure {
-            echo 'Build failed!'
         }
     }
 }
